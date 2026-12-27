@@ -41,11 +41,9 @@ public class Polynomial {
 	public int getDegree() {
 		// TODO (Question 1): implement
 		int len = this.coefficients.length;
-		int deg = len - 1;
 		for (int i = len - 1; i >= 0; i--) {
-			if (this.coefficients[i] == 0)
-				return deg;
-			deg--;
+			if (this.coefficients[i] != 0)
+				return i;
 		}
 		return 0;
 	}
@@ -74,7 +72,7 @@ public class Polynomial {
 	public void setCoefficient(int n, double c) {
 		// TODO (Question 2): implement
 		int len = this.coefficients.length;
-		if (n > len)
+		if (n >= len)
 			this.coefficients = Arrays.copyOf(this.coefficients, n + 1);
 		this.coefficients[n] = c;
 	}
@@ -87,12 +85,11 @@ public class Polynomial {
 	 */
 	public Polynomial adds(Polynomial polynomial) {
 		// TODO (Question 3): implement
-		double[] newCoeff = Arrays.copyOf(this.coefficients, Math.max(getDegree(), polynomial.getDegree())+1);
-		for(int i = 0; i < newCoeff.length; i++){
-			newCoeff[i] = this.coefficients[i] + polynomial.coefficients[i];
-		}
-		Polynomial newPolynomial = new Polynomial(newCoeff);
-		return newPolynomial;
+		int len = Math.max(getDegree(), polynomial.getDegree()) + 1;
+		double[] newCoeff = new double[len];
+		for (int i = 0; i < len; i++)
+			newCoeff[i] = getCoefficient(i) + polynomial.getCoefficient(i);
+		return new Polynomial(newCoeff);
 	}
 
 	/*
@@ -131,11 +128,13 @@ public class Polynomial {
 	 */
 	public Polynomial getFirstDerivation() {
 		// TODO (Question 5): implement
-		double[] newCoef = Arrays.copyOfRange(this.coefficients, 1, getDegree());
-		for(int i = 0; i < getDegree() + 1; i++)
-			newCoef[i] *= i + 1;
-		Polynomial polynomial = new Polynomial(newCoef);
-		return polynomial;
+		int deg = getDegree();
+		if (deg == 0)
+			return new Polynomial();
+		double[] newCoef = new double[deg];
+		for (int i = 0; i < deg; i++)
+			newCoef[i] = (i + 1) * this.coefficients[i + 1];
+		return new Polynomial(newCoef);
 	}
 
 	/*

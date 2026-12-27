@@ -55,7 +55,7 @@ public class CollectionsExercise {
 		List<Integer> result = new ArrayList<>(lst);
 		Collections.sort(result, new Comparing(p));
 
-		return lst;
+		return result;
 	}
 	static class Comparing implements Comparator<Integer>{
 		private int p;
